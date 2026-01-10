@@ -108,7 +108,7 @@ This Jenkins job accepts a **string parameter** called `<Ninja Name>` and perfor
 * Parameter Configuration
   <img width="1310" height="276" alt="image" src="https://github.com/user-attachments/assets/b1cc3550-1128-4168-8404-978d65239bd5" />
   <img width="823" height="542" alt="image" src="https://github.com/user-attachments/assets/e79b2022-0824-493e-8842-46b41c05f8b1" />
-  <img width="1300" height="426" alt="image" src="https://github.com/user-attachments/assets/56320198-e189-468e-bb7e-3663a7e9eba1" />
+  <img width="1304" height="561" alt="image" src="https://github.com/user-attachments/assets/3ec2ab5d-3714-4bca-82ff-ca7657e5bc4d" />
   <img width="1322" height="326" alt="image" src="https://github.com/user-attachments/assets/fc8fd63a-0f75-4b83-8c51-9b8f7a37a4cf" />
   <img width="996" height="580" alt="image" src="https://github.com/user-attachments/assets/0c54213e-1985-4ad5-86f4-4a7af2245063" />
 
@@ -226,6 +226,7 @@ This job publishes the file created in **Job 1** using a web server (for example
 This assignment showcases Jenkins capabilities for **automation, parameter handling, job dependency, and alerting mechanisms**, making it suitable for real-world DevOps CI/CD workflows.
 
 Author: Priyanshu Negi
+
 
 
 
