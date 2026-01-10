@@ -61,8 +61,34 @@ Each job is responsible for:
 * Unit Testing using `pytest`
 * Code Coverage using `pytest-cov`
 ```
-<img width="1315" height="651" alt="image" src="https://github.com/user-attachments/assets/b01a4c93-5846-492e-9f1b-01e15707b9dc" />
+echo "===== Python CI Pipeline Started ====="
 
+python3 --version
+
+# Install tools for Jenkins user
+pip3 install --user pytest pytest-cov bandit safety
+
+# Ensure PATH
+export PATH=$PATH:$HOME/.local/bin
+
+mkdir -p reports
+
+echo "----- Running Unit Tests -----"
+pytest utils/tests \
+  --junitxml=reports/unit-test-report.xml || true
+
+echo "----- Running Code Coverage -----"
+pytest utils/tests \
+  --cov=utils \
+  --cov-report=xml:reports/coverage.xml || true
+
+echo "----- Running Security Scan -----"
+bandit -r . -f xml -o reports/bandit-report.xml || true
+
+echo "----- Running Dependency Scan -----"
+safety check --json > reports/dependency-report.json || true
+
+echo "===== Python CI Pipeline Finished ====="
 ```
 
 📸 **Screenshot Placeholder:**
@@ -82,7 +108,47 @@ Each job is responsible for:
 * Unit Testing using `go test`
 * Coverage Report using `go test -cover`
 ```
-<img width="1226" height="969" alt="image" src="https://github.com/user-attachments/assets/14679fb1-b675-425d-b085-85d998e3f63c" />
+#!/bin/bash
+
+echo "======================================"
+echo "   Starting GoLang CI Pipeline"
+echo "======================================"
+
+# Create reports directory
+mkdir -p reports
+
+# Go version check
+echo "----- Go Version -----"
+go version
+
+# Dependency management
+echo "----- Dependency Management -----"
+go mod tidy
+go mod download
+
+# Credential / Secret Scan
+echo "----- Running Credential Scan -----"
+gitleaks detect \
+  --source . \
+  --report-path reports/gitleaks-report.json \
+  || true
+
+# Unit Tests
+echo "----- Running Unit Tests -----"
+go test ./... -v | tee reports/go-unit-test-report.txt
+
+# Code Coverage
+echo "----- Generating Coverage Report -----"
+go test ./... -coverprofile=reports/coverage.out
+go tool cover -html=reports/coverage.out -o reports/coverage.html
+
+# Static Code Analysis
+echo "----- Static Analysis -----"
+go vet ./... || true
+
+echo "======================================"
+echo "   GoLang CI Pipeline Finished"
+echo "======================================"
 
 
 ```
@@ -105,7 +171,54 @@ Each job is responsible for:
 * Dependency Check via Maven
 
 ```
-<img width="1238" height="968" alt="image" src="https://github.com/user-attachments/assets/9cc9629d-8a71-4e14-987e-21d01cf21f77" />
+#!/bin/bash
+
+echo "======================================"
+echo "   Starting Java CI Pipeline"
+echo "======================================"
+
+# Create reports directory
+mkdir -p reports
+
+# Java Version
+echo "----- Java Version -----"
+java -version
+
+# Maven Version
+echo "----- Maven Version -----"
+mvn -version
+
+# Dependency Download
+echo "----- Dependency Management -----"
+mvn dependency:resolve
+
+# Credential / Secret Scan
+echo "----- Running Credential Scan -----"
+gitleaks detect \
+  --source . \
+  --report-path reports/gitleaks-report.json \
+  || true
+
+# Unit Tests
+echo "----- Running Unit Tests -----"
+mvn test | tee reports/unit-test-report.txt
+
+# Code Coverage (JaCoCo)
+echo "----- Generating Coverage Report -----"
+mvn jacoco:report
+
+# Copy coverage report
+cp -r target/site/jacoco reports/coverage || true
+
+# Static Code Analysis
+echo "----- Static Analysis -----"
+mvn checkstyle:check || true
+mvn spotbugs:check || true
+
+echo "======================================"
+echo "   Java CI Pipeline Finished"
+echo "======================================"
+
 
 ```
 
@@ -187,5 +300,6 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
 
 
