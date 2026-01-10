@@ -60,6 +60,10 @@ Each job is responsible for:
 * Dependency Installation (`pip install -r requirements.txt`)
 * Unit Testing using `pytest`
 * Code Coverage using `pytest-cov`
+```
+<img width="1315" height="651" alt="image" src="https://github.com/user-attachments/assets/b01a4c93-5846-492e-9f1b-01e15707b9dc" />
+
+```
 
 📸 **Screenshot Placeholder:**
 
@@ -77,6 +81,11 @@ Each job is responsible for:
 * Dependency Management using `go mod tidy`
 * Unit Testing using `go test`
 * Coverage Report using `go test -cover`
+```
+<img width="1226" height="969" alt="image" src="https://github.com/user-attachments/assets/14679fb1-b675-425d-b085-85d998e3f63c" />
+
+
+```
 
 📸 **Screenshot Placeholder:**
 
@@ -94,6 +103,11 @@ Each job is responsible for:
 * Unit Testing using **JUnit**
 * Code Coverage using **JaCoCo**
 * Dependency Check via Maven
+
+```
+<img width="1238" height="968" alt="image" src="https://github.com/user-attachments/assets/9cc9629d-8a71-4e14-987e-21d01cf21f77" />
+
+```
 
 📸 **Screenshot Placeholder:**
 
@@ -146,7 +160,7 @@ Configured using **Archive the Artifacts** option.
 * Notification Type:
 
   * Email Notification
-  * Slack Notification (optional)
+    
 * Trigger Condition:
 
   * Build Failure
@@ -154,22 +168,11 @@ Configured using **Archive the Artifacts** option.
 
 📸 **Screenshot Placeholder:**
 
-> *Add screenshot of notification configuration*
+> <img width="1690" height="750" alt="image" src="https://github.com/user-attachments/assets/f0fca69f-f6ef-4d93-a961-8986c525e70b" />
+<img width="1686" height="823" alt="image" src="https://github.com/user-attachments/assets/a905bdb7-0059-44f8-aabb-feb44877661b" />
+<img width="1677" height="558" alt="image" src="https://github.com/user-attachments/assets/5f1e22b5-a15b-4ee5-9ab5-25d70228ce4a" />
 
----
 
-## Build Result Verification
-
-* Successful builds show:
-
-  * ✅ Passed tests
-  * 📊 Generated reports
-  * 📦 Archived artifacts
-* Failed builds trigger notifications
-
-📸 **Screenshot Placeholder:**
-
-> *Add screenshot of a successful build summary*
 
 ---
 
@@ -184,4 +187,5 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
 
