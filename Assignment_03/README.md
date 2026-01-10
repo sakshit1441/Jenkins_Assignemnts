@@ -1,4 +1,4 @@
-# Assignment 3 – CI Checks Using Jenkins (Freestyle Jobs)
+# Assignment 3 – Jenkins CI Checks Using  (Python, GoLang & Java)
 
 ##  Objective
 
@@ -53,22 +53,7 @@ Each job is responsible for:
 
 ---
 
-## CI Checks Implemented
-
-### 1️⃣ Generic CI Checks (Common for All)
-
-* Git Checkout Validation
-* Build Trigger Verification
-* Workspace Cleanup (Pre/Post Build)
-* Credential Scanning (if applicable)
-
-📸 **Screenshot Placeholder:**
-
-> *Add screenshot of build steps configuration*
-
----
-
-### 2️⃣ Technology-Specific CI Checks
+### 1️⃣ Technology-Specific CI Checks
 
 ### Python – attendance-api
 
@@ -78,7 +63,12 @@ Each job is responsible for:
 
 📸 **Screenshot Placeholder:**
 
-> *Add screenshot of Python test execution logs*
+> <img width="1874" height="666" alt="image" src="https://github.com/user-attachments/assets/1c4b5a5a-d6ce-4abe-a85f-94cbe5e9b4c2" />
+<img width="1919" height="618" alt="image" src="https://github.com/user-attachments/assets/a7b473ff-1ffb-4758-ae26-4bf5a69c1c53" />
+<img width="1875" height="953" alt="image" src="https://github.com/user-attachments/assets/fdcd0f55-a36b-43a1-abcd-9a0939f1115c" />
+<img width="1909" height="746" alt="image" src="https://github.com/user-attachments/assets/10ec1246-16d8-4943-a8b8-c0804fd89525" />
+
+
 
 ---
 
@@ -90,7 +80,11 @@ Each job is responsible for:
 
 📸 **Screenshot Placeholder:**
 
-> *Add screenshot of Go test and coverage output*
+><img width="1879" height="850" alt="image" src="https://github.com/user-attachments/assets/eb5f5dea-9bcd-401f-8686-40b6dd073454" />
+<img width="1577" height="419" alt="image" src="https://github.com/user-attachments/assets/d8fa732c-fce5-4fb9-a45f-1ec7157a9f09" />
+<img width="1860" height="780" alt="image" src="https://github.com/user-attachments/assets/d0e1ecc7-4acf-49cc-89c1-7f34f032366d" />
+<img width="1884" height="714" alt="image" src="https://github.com/user-attachments/assets/0198083b-6505-4919-8cb8-59926b01043e" />
+
 
 ---
 
@@ -103,7 +97,14 @@ Each job is responsible for:
 
 📸 **Screenshot Placeholder:**
 
-> *Add screenshot of Maven build and test results*
+> <img width="1895" height="692" alt="image" src="https://github.com/user-attachments/assets/d805278e-3387-494e-bc39-1f47205c8f5a" />
+<img width="1881" height="796" alt="image" src="https://github.com/user-attachments/assets/6f4345bd-423e-451b-905b-a8d4e6784318" />
+<img width="1568" height="515" alt="image" src="https://github.com/user-attachments/assets/39d63d31-82a0-444d-a912-17155bc30985" />
+<img width="1882" height="958" alt="image" src="https://github.com/user-attachments/assets/89d679af-6968-4f2f-89ca-0d801a293741" />
+<img width="1876" height="959" alt="image" src="https://github.com/user-attachments/assets/2844b5d8-bca3-4cc5-8f85-d5d2e91e5298" />
+<img width="1908" height="625" alt="image" src="https://github.com/user-attachments/assets/6721ce80-aa96-448c-a452-1930bcbe1526" />
+
+
 
 ---
 
@@ -183,3 +184,4 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
