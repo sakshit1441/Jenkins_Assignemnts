@@ -227,7 +227,6 @@ The following stages run **in parallel** using Declarative Pipeline `parallel` b
 
 **Screenshot Placeholder:**  
 <img width="944" height="103" alt="image" src="https://github.com/user-attachments/assets/5b14fce0-fe04-4545-bdf2-eabc5dfa0c69" />
-<img width="980" height="103" alt="image" src="https://github.com/user-attachments/assets/bd0ebf2e-6320-4fef-bd3b-60008bae20ce" />
 
 
 
@@ -238,7 +237,7 @@ The following stages run **in parallel** using Declarative Pipeline `parallel` b
 
 **Screenshot Placeholder:**  
 <img width="1668" height="579" alt="image" src="https://github.com/user-attachments/assets/0c847ce5-5137-47e3-b84b-58b85fad2b48" />
-<img width="1343" height="460" alt="image" src="https://github.com/user-attachments/assets/b2bdcd4e-cac1-4da9-a46e-d9ff9eb6c825" />
+
 
 
 ---
@@ -321,6 +320,7 @@ node {
 
 
 **Author:** Sakshi Totawar  
+
 
 
 
