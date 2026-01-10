@@ -69,6 +69,7 @@ The pipeline allows users to **skip specific scans at build time** using Jenkins
 | SKIP_COVERAGE | Skip Code Coverage Analysis |
 
 **Screenshot Placeholder:**  
+
 <img width="1888" height="970" alt="image" src="https://github.com/user-attachments/assets/7db3bed4-a3ed-4a21-974b-d50b6da22243" />
 
 
@@ -104,7 +105,6 @@ pipeline {
 - Source code is cloned from GitHub using SCM configuration in Jenkinsfile.
 
 **Screenshot Placeholder:**  
-<img width="1289" height="919" alt="image" src="https://github.com/user-attachments/assets/b4e7a05c-7259-4057-8eab-72e839f1fcbd" 
 
 ```
  stages {
@@ -320,6 +320,7 @@ node {
 
 
 **Author:** Sakshi Totawar  
+
 
 
 
