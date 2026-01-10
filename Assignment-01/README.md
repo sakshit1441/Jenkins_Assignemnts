@@ -48,7 +48,8 @@ All steps are executed using shell commands within the Jenkins job.
   <img width="1280" height="132" alt="image" src="https://github.com/user-attachments/assets/e5c42ac6-2d66-427f-945d-6aaa6cc31206" />
   <img width="1345" height="812" alt="image" src="https://github.com/user-attachments/assets/769de052-53e3-4321-9d14-44af2214d4b8" />
   <img width="917" height="645" alt="image" src="https://github.com/user-attachments/assets/d7e1948d-6578-414b-b386-57defe7b4d51" />
-  <img width="1346" height="422" alt="image" src="https://github.com/user-attachments/assets/42a8c950-0ddb-420c-adf3-572a0da50445" />
+  <img width="990" height="781" alt="image" src="https://github.com/user-attachments/assets/2b0ada48-9320-4e05-a80d-3f2cdb190f43" />
+  <img width="1431" height="845" alt="image" src="https://github.com/user-attachments/assets/080bb9d7-8cda-4d5e-8806-61cb3f8a604f" />
   <img width="1249" height="721" alt="image" src="https://github.com/user-attachments/assets/d0cf34ca-1888-449b-92de-94b5921202f2" />
   <img width="1049" height="277" alt="image" src="https://github.com/user-attachments/assets/3b8ae2ae-6d02-4037-9415-5c12368592d3" />
 
@@ -227,3 +228,4 @@ This job publishes the file created in **Job 1** using a web server (for example
 This assignment showcases Jenkins capabilities for **automation, parameter handling, job dependency, and alerting mechanisms**, making it suitable for real-world DevOps CI/CD workflows.
 
 Author: Priyanshu Negi
+
