@@ -293,9 +293,34 @@ node {
 
 
 ---
+### 6️⃣ Notifications
 
+---
+
+#### Slack Notifications
+- Notifications are sent for:
+  - Build Success
+  - Build Failure
+  - Artifact Publish Status
+
+**Screenshot Placeholder:**  
+
+<img width="980" height="103" alt="image" src="https://github.com/user-attachments/assets/bd0ebf2e-6320-4fef-bd3b-60008bae20ce" />
+
+---
+
+#### Email Notifications
+- Email notifications are sent to configured recipients with build status.
+
+**Screenshot Placeholder:**  
+
+<img width="1343" height="460" alt="image" src="https://github.com/user-attachments/assets/b2bdcd4e-cac1-4da9-a46e-d9ff9eb6c825" />
+
+
+---
 
 
 **Author:** Sakshi Totawar  
+
 
 
