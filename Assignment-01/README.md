@@ -114,7 +114,8 @@ This Jenkins job accepts a **string parameter** called `<Ninja Name>` and perfor
 
 * Console Output showing file creation
 
-  <img width="1288" height="331" alt="image" src="https://github.com/user-attachments/assets/2b4c395f-3d72-4b31-94f2-b7fa74b390b8" />
+ <img width="922" height="520" alt="image" src="https://github.com/user-attachments/assets/f7470058-9fb0-4ae9-97c2-1bfada458d34" />
+
 
 * Slack Notification (Success/Failure)
 
@@ -226,6 +227,7 @@ This job publishes the file created in **Job 1** using a web server (for example
 This assignment showcases Jenkins capabilities for **automation, parameter handling, job dependency, and alerting mechanisms**, making it suitable for real-world DevOps CI/CD workflows.
 
 Author: Priyanshu Negi
+
 
 
 
