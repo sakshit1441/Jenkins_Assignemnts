@@ -133,10 +133,6 @@ gitleaks detect \
   --report-path reports/gitleaks-report.json \
   || true
 
-# Unit Tests
-echo "----- Running Unit Tests -----"
-go test ./... -v | tee reports/go-unit-test-report.txt
-
 # Code Coverage
 echo "----- Generating Coverage Report -----"
 go test ./... -coverprofile=reports/coverage.out
@@ -235,39 +231,6 @@ echo "======================================"
 
 ---
 
-## Reports Management
-
-* Test Reports published using Jenkins plugins:
-
-  * JUnit Plugin
-  * Coverage Plugin (JaCoCo / Cobertura)
-* Reports accessible from **Build → Test Results / Coverage**
-
-📸 **Screenshot Placeholder:**
-
-> *Add screenshot of test report page in Jenkins*
-
----
-
-## Artifact Management
-
-### Artifact Storage Choice
-
-* Storage Type: **Local Jenkins Storage**
-* Artifacts Archived:
-
-  * Test reports
-  * Coverage reports
-  * Build outputs (JAR / binaries if any)
-
-Configured using **Archive the Artifacts** option.
-
-📸 **Screenshot Placeholder:**
-
-> *Add screenshot of archived artifacts section*
-
----
-
 ##  Failure Notifications
 
 * Notification Type:
@@ -300,6 +263,7 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
 
 
 
