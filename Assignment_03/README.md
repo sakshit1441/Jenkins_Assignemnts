@@ -220,11 +220,10 @@ echo "======================================"
 
 📸 **Screenshot Placeholder:**
 
-> <img width="1895" height="692" alt="image" src="https://github.com/user-attachments/assets/d805278e-3387-494e-bc39-1f47205c8f5a" />
+> <img width="1915" height="905" alt="image" src="https://github.com/user-attachments/assets/98f35d48-527e-44e5-9f53-7b59639d2834" />
 <img width="1881" height="796" alt="image" src="https://github.com/user-attachments/assets/6f4345bd-423e-451b-905b-a8d4e6784318" />
 <img width="1568" height="515" alt="image" src="https://github.com/user-attachments/assets/39d63d31-82a0-444d-a912-17155bc30985" />
-<img width="1882" height="958" alt="image" src="https://github.com/user-attachments/assets/89d679af-6968-4f2f-89ca-0d801a293741" />
-<img width="1876" height="959" alt="image" src="https://github.com/user-attachments/assets/2844b5d8-bca3-4cc5-8f85-d5d2e91e5298" />
+<img width="1879" height="934" alt="image" src="https://github.com/user-attachments/assets/820c6cf3-fb08-45d4-b87f-4c7501b0f414" />
 <img width="1908" height="625" alt="image" src="https://github.com/user-attachments/assets/6721ce80-aa96-448c-a452-1930bcbe1526" />
 
 
@@ -263,6 +262,7 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
 
 
 
