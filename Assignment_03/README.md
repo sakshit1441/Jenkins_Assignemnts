@@ -225,6 +225,8 @@ echo "======================================"
 <img width="1568" height="515" alt="image" src="https://github.com/user-attachments/assets/39d63d31-82a0-444d-a912-17155bc30985" />
 <img width="1879" height="934" alt="image" src="https://github.com/user-attachments/assets/820c6cf3-fb08-45d4-b87f-4c7501b0f414" />
 <img width="1908" height="625" alt="image" src="https://github.com/user-attachments/assets/6721ce80-aa96-448c-a452-1930bcbe1526" />
+<img width="1872" height="978" alt="image" src="https://github.com/user-attachments/assets/bf3c6964-443c-40a8-9528-716c29b0bfbd" />
+
 
 
 
@@ -262,6 +264,7 @@ This assignment demonstrates how Jenkins Freestyle Jobs can be used to perform C
 **Sakshi Totawar**
 
 ---
+
 
 
 
