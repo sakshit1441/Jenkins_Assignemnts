@@ -1,131 +1,232 @@
-# 📝 Assignment 4 – Jenkins Agents, Executors & Time-Based Scheduling
+# Assignment-4: Jenkins Agent Configuration & Load Distribution 
 
-## Overview
+## Objective
 
-In this assignment, I configured Jenkins with multiple agent nodes and implemented time-based job execution. The goal was to demonstrate agent configuration methods, executor limits, load distribution, node assignment using labels, and conditional execution based on business hours.
+The objective of this assignment is to understand and implement **Jenkins node (agent) configuration**, **load distribution using executors**, and **job assignment using labels**.
 
-This setup ensures that Jenkins jobs run on dedicated agent nodes during office hours (9 AM – 6 PM) and fall back to the Jenkins master (built-in node) during non-office hours.
-
----
-
-## ⚙️ Infrastructure Setup
-
-* **Jenkins Master**: EC2 instance with Jenkins installed (acts as the built-in node)
-* **Agent Nodes**:
-
-  * Ubuntu EC2 instance
-  * RHEL EC2 instance
-  * CentOS EC2 instance
-
-
-
-> 📸 *Screenshot: Jenkins Nodes overview showing master (built-in) and all configured agents*
-
-<img width="1740" height="700" alt="Screenshot 2026-01-07 215116" src="https://github.com/user-attachments/assets/db553ae9-3097-4e2f-87e2-0e6df58b1f94" />
-
-
+This assignment demonstrates how Jenkins distributes workloads across multiple machines and how time-based execution logic can be used to control where jobs run.
 
 ---
 
-## ⚙️ Agent Configuration Details
+## Steps involved
 
-### 1. Ubuntu Agent (Assignment 1 – Part 1)
-
-* Connection Method: Execute command on the master
-* Executors: 5
-* Label: `assignment1-part1`
-* Purpose: Handle Assignment 1 workloads during office hours
-
-> 📸 *Screenshot: Ubuntu node configuration with executors and label*
-
-<img width="2842" height="1026" alt="image" src="https://github.com/user-attachments/assets/31265cd3-827b-46f5-88a4-ef3d1471579f" />
-
-<img width="2842" height="1508" alt="image" src="https://github.com/user-attachments/assets/b95a7900-0ceb-4237-b2c7-8c606720b591" />
+* Configuring Jenkins Agents (Nodes)
+* Launching agents using different methods
+* Executors and load control
+* Assigning nodes using labels
+* Time-based job execution (Business hours vs Off hours)
 
 ---
 
-### 2. RHEL Agent (Assignment 2 – Part 2)
+## Environment Overview
 
-* Connection Method: Launch agent via SSH
-* Executors: 2
-* Label: `assignment2-part2`
-* Purpose: Handle Assignment 2 workloads during office hours
+| Node  | OS     | Launch Method                 | Executors | Assignment           |
+| ---------- | ------ | ----------------------------- | --------- | -------------------- |
+| ``Built-in-Node`` | Ubuntu | Built-in                      | Default   | Fallback             |
+| ``ubuntu-agent``    | Ubuntu-22 | Execute command on controller | 5         | Assignment 1 |
+| ``RHEL-agent``    | RHEL-9   | SSH                           | 2         | Assignment 2 |
+| ``CentOS-9``    | CentOS-9 | SSH                           | 3         | Assignment 3         |
 
-> 📸 *Screenshot: RHEL node SSH configuration and executor settings*
+---
+> 📸 Screenshot: Online Status of Nodes
+<img width="1866" height="993" alt="image" src="https://github.com/user-attachments/assets/bdd4cfbe-b41e-4d69-ae2b-da5f1cb0fc64" />
 
-<img width="2842" height="1026" alt="image" src="https://github.com/user-attachments/assets/fd88a55b-7890-42f8-92ad-c5c5a77baad4" />
 
-<img width="2842" height="1508" alt="image" src="https://github.com/user-attachments/assets/f5fe6034-9808-42ba-8127-2b0d97504bda" />
+## Execution of Assignment-1 – Part1 on ``ubuntu-agent``
+
+### Goal
+
+Configure an Ubuntu node using the **"Launch agent via execution of command on the controller"** method and restrict it to **5 concurrent jobs**.
+
+### Steps
+
+1. Go to **Manage Jenkins → Manage Nodes and Clouds**
+
+2. Click **New Node**
+
+3. Enter Node Name: `ubuntu-agent`
+
+4. Select **Permanent Agent**
+
+5. Configure:
+
+   * Number of Executors: `5`
+   * Remote root directory: `/var/lib/jenkins`
+   * Labels: `assignment1`
+   * Launch method: **Launch agent by executing command on the controller**
+
+6. Copy the generated agent command
+
+7. Execute the command on the controller terminal
+
+### Running Jenkins Agent as a systemd Service (Best Practice)
+
+To ensure the Jenkins agent runs in the background and automatically starts after reboot, the agent is configured as a **systemd service**.
+
+This prevents the agent from stopping when the SSH session is closed and makes the setup production-ready.
+
+### Step 1: Create systemd service file
+
+```bash
+sudo nano /etc/systemd/system/jenkins-agent.service
+```
+### Paste the following content:
+```ini
+[Unit]
+Description=Jenkins Agent
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu
+ExecStart=/usr/bin/java -jar /home/ubuntu/agent.jar \
+  -url http://15.206.90.145:8080/ \
+  -secret f4d62bed815205bacb864380881c48dde8b93607755b6d607752ef8484c9999e \
+  -name "ubuntu-node" \
+  -webSocket \
+  -workDir "/home/ubuntu"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+Save and exit
+### Step 2: Reload systemd and start the service
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable jenkins-agent
+sudo systemctl start jenkins-agent
+```
+### Step 3: Check service status
+```bash
+sudo systemctl status jenkins-agent
+```
+### Screenshot Placeholder
+
+> 📸 Screenshot: Ubuntu node configuration
+<img width="1866" height="993" alt="image" src="https://github.com/user-attachments/assets/7eefd7ae-90bb-47b5-a9a1-0c4c9dc7c6c1" />
+
+> 📸 Screenshot: Console Outuput of Job running on ``ubuntu-agent``
+<img width="1899" height="970" alt="image" src="https://github.com/user-attachments/assets/6ec58fc4-b4bb-465d-b795-b37255c271e1" />
+
 
 ---
 
-### 3. CentOS Agent (Assignment 3)
+## Execution of Assignment-2 ``RHEL-agent``
 
-* Connection Method: Launch agent via SSH
-* Executors: 3
-* Label: `assignment3`
-* Purpose: Handle Assignment 3 workloads during office hours
+### Goal
 
-> 📸 *Screenshot: CentOS node SSH configuration and executor settings*
+Configure a RHEL node using **SSH-based agent launch** and restrict it to **2 concurrent jobs**.
 
-<img width="2842" height="1026" alt="image" src="https://github.com/user-attachments/assets/2de05713-5154-4850-bb2b-32daecc50c5e" />
+### Steps
 
-<img width="2842" height="1508" alt="image" src="https://github.com/user-attachments/assets/47a42dc4-d73c-4496-8e1d-3f31c0258012" />
+1. Create a RHEL EC2 with Java installed
+    - Command to install Java on RHEL
+    ```bash
+    sudo yum update -y
+    sudo dnf install -y java-21-openjdk
+    ```
 
----
+2. Create `jenkins` user on the RHEL machine
 
-## ⚙️ Pipeline Job Configuration
+3. Configure SSH key-based authentication
 
-A single parameterized Jenkins pipeline job was created to handle all assignments. The job uses node labels and time-based logic to decide where execution should happen.
+4. Go to **Manage Jenkins → Manage Nodes and Clouds → New Node**
 
-### Key Characteristics
+5. Node Name: `RHEL-agent`
 
-* **Single pipeline job** for all assignments
-* **Choice parameter** to select the assignment label
-* **Time-based logic** implemented inside the pipeline
-* **No default agent allocation** using `agent none`
+6. Configure:
 
-> 📸 *Screenshot: Pipeline job configuration with parameters*
+   * Number of Executors: `2`
+   * Remote root directory: `/home/jenkins`
+   * Labels: `assignment2 `
+   * Launch method: **Launch agents via SSH**
 
----
+7. Add SSH credentials in Jenkins
 
-## ⏱️ Time-Based Execution Logic
+8. Save and verify agent is online
 
-The pipeline checks the current system time (Asia/Kolkata timezone) at runtime:
+### Screenshot of Output
+> 📸 Screenshot: ``RHEL-agent`` node configuration
+<img width="1866" height="993" alt="image" src="https://github.com/user-attachments/assets/683a1321-3aa0-4df4-83c0-f72c33cf12f1" />
 
-* **Between 9 AM – 6 PM**
+> 📸 Screenshot: Console Outuput of Job running on ``RHEL-agent``
+<img width="1916" height="741" alt="image" src="https://github.com/user-attachments/assets/1d886306-8904-4814-9cf6-d0ac9e1e3251" />
 
-  * Job runs only on the selected agent node (Ubuntu, RHEL, or CentOS)
-* **Outside 9 AM – 6 PM**
 
-  * Job runs on the Jenkins master (built-in node)
-
-This ensures controlled usage of agents during business hours and safe fallback execution during off-hours.
-
-> 📸 *Screenshot: 
-
-<img width="2842" height="1076" alt="image" src="https://github.com/user-attachments/assets/a7ec7bca-c8b7-4a0e-9d49-dda18ec068f2" />
-
-<img width="2858" height="1522" alt="image" src="https://github.com/user-attachments/assets/d87e76ed-c0ce-4d0b-89e8-f9f27e3fa003" />
 
 
 ---
 
-## ⚙️ Load Distribution & Executors
+## Execution of Assignment-3 ``CentOS-9``
 
-* Executor limits were defined at the node level (5, 2, and 3 respectively)
-* Jenkins automatically queues jobs when executors are busy
-* This ensures proper load distribution without additional pipeline logic
+### Goal
+
+Configure a CentOS node using **SSH-based agent launch** and restrict it to **3 concurrent jobs**.
+
+### Steps
+
+1. Create CentOS server with Java installed
+
+2. Create `jenkins` user and configure SSH access
+
+3. Add the node in Jenkins
+
+4. Configure:
+
+   * Number of Executors: `3`
+   * Remote root directory: `/home/jenkins`
+   * Labels: `assignment3 `
+   * Launch method: **Launch agents via SSH**
+
+5. Save and confirm agent connectivity
+
+### Screenshot Placeholder
+
+> 📸 Screenshot: ``CentOS-9-agent`` node configuration
+<img width="1866" height="993" alt="image" src="https://github.com/user-attachments/assets/001f674e-fe9f-4a44-b15e-2cdde869d99f" />
+
+
+> 📸 Screenshot: Console Outuput of Job running on ``CentOS-9-agent``
+<img width="1889" height="965" alt="image" src="https://github.com/user-attachments/assets/f4481bd7-d836-4055-a1b8-9b15534c1765" />
+
 
 ---
 
-## 📌 Conclusion
+## Time-Based Job Execution Logic
 
-This assignment demonstrates a clean and scalable Jenkins setup using:
+### Requirement
 
-* Proper agent configuration methods
-* Executor-based load control
-* Label-based node assignment
-* Time-based execution logic using a single pipeline
+* **Between 9 AM – 6 PM (IST):** Jobs must run on their assigned agents
+* **Outside business hours:** Jobs must run on the Jenkins controller
 
-The solution avoids duplication, follows Jenkins best practices, and clearly separates scheduling (cron) from execution logic (pipeline).
+### Implementation
+The logic is implemented by defining execution timings of jobs in pipeline script. 
+
+> 📸 Screenshot: Execute shell with time-based execution
+<img width="1866" height="993" alt="image" src="https://github.com/user-attachments/assets/015ecca8-6062-4f15-bf30-4843c2b08ac5" />
+
+
+---
+
+## Executor & Load Distribution Validation
+
+* Ubuntu node runs max **5 jobs** in parallel
+* RHEL node runs max **2 jobs** in parallel
+* CentOS node runs max **3 jobs** in parallel
+
+Jenkins automatically queues jobs when executor limits are reached.
+
+## Conclusion
+
+This assignment demonstrates how Jenkins:
+
+* Scales using multiple agents
+* Controls load using executors
+* Assigns jobs using labels
+* Uses time-based logic for intelligent job execution
+---
+
+## Author
+
+**Sakshi Totawar**
