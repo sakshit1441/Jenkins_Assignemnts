@@ -226,7 +226,8 @@ This job publishes the file created in **Job 1** using a web server (for example
 
 This assignment showcases Jenkins capabilities for **automation, parameter handling, job dependency, and alerting mechanisms**, making it suitable for real-world DevOps CI/CD workflows.
 
-Author: Priyanshu Negi
+Author: sakshi Totawar
+
 
 
 
